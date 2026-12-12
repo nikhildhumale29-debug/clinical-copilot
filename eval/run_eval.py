@@ -27,8 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import config  # noqa: E402
-from agent import ask  # noqa: E402
+import config
+from agent import ask
 
 ABSTAIN_PHRASES = (
     "not cover", "no relevant", "could not find", "couldn't find", "unable to find",

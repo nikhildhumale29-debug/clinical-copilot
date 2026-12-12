@@ -1,4 +1,4 @@
-﻿"""Compare retrieval modes on eval/golden_set.json using each case's retrieval_keywords.
+﻿r"""Compare retrieval modes on eval/golden_set.json using each case's retrieval_keywords.
 
 Run from the project root:   python eval\compare_retrieval.py
 A case is a HIT if ANY retrieval keyword appears in the top-k chunks.
@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from hybrid_retriever import HybridRetriever  # noqa: E402
+from hybrid_retriever import HybridRetriever
 
 K = 4
 MODES = ["vector", "bm25", "hybrid", "hybrid_rerank"]

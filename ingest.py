@@ -12,10 +12,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
-import hashlib
 from collections import Counter
 from pathlib import Path
 
@@ -39,7 +39,7 @@ GRADE_RE = re.compile(
     r"(strong recommendation|conditional recommendation|weak recommendation"
     r"|grade\s+[A-D]\b|level of evidence\s*[:\-]?\s*[IV1-4A-C]+"
     r"|class\s+I{1,3}[ab]?\b|quality of evidence:?\s*\w+)",
-    re.I,
+    re.IGNORECASE,
 )
 
 

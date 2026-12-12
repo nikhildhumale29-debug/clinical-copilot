@@ -103,6 +103,7 @@ class HybridRetriever:
             return [norm(t) for t in self._vector_fn(query, n)]
         if self._collection is None:
             import chromadb
+
             import config
             client = chromadb.PersistentClient(path=str(self._chroma_path))
             self._collection = client.get_collection(self._collection_name or config.COLLECTION)
@@ -117,7 +118,7 @@ class HybridRetriever:
             from sentence_transformers import CrossEncoder
             self._reranker = CrossEncoder(RERANK_MODEL)
         scores = self._reranker.predict([(query, self._text(k)) for k in keys])
-        return sorted(zip(keys, (float(s) for s in scores)), key=lambda kv: kv[1], reverse=True)
+        return sorted(zip(keys, (float(s) for s in scores), strict=False), key=lambda kv: kv[1], reverse=True)
 
     def _text(self, key: str) -> str:
         c = self.by_key.get(key)

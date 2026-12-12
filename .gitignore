@@ -5,3 +5,7 @@ data/store/
 eval/results/
 *.pyc
 data
+chat_history.db
+diag.txt
+.ruff_cache/
+.pytest_cache/
