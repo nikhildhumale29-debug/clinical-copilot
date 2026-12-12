@@ -1,0 +1,18 @@
+.git
+.github
+.venv
+.vscode
+.agents
+.claude
+__pycache__
+*.pyc
+.ruff_cache
+.pytest_cache
+
+# secrets and local state must never be baked into an image
+.env
+chat_history.db
+diag.txt
+
+# large data: mount it as a volume instead
+data/
