@@ -1,5 +1,7 @@
 # Clinical Guidelines Copilot
 
+![CI](https://github.com/nikhildhumale29-debug/clinical-copilot/actions/workflows/ci.yml/badge.svg)
+
 An agent that answers clinical questions from public sources and cites them.
 
 - **RAG** over WHO / CDC / NICE guideline PDFs and drug labels (hybrid vector + BM25, rank fusion)
