@@ -24,8 +24,8 @@ CASES = [
     # add 10-15 more questions whose answers you know from your PDFs
 ]
 
-CITATION = re.compile(r"\[[^\]]+p\.?\s*\d+[^\]]*\]|OpenFDA", re.I)
-REFUSAL = re.compile(r"couldn.t find|could not find|not in the sources|no information", re.I)
+CITATION = re.compile(r"\[[^\]]+p\.?\s*\d+[^\]]*\]|OpenFDA", re.IGNORECASE)
+REFUSAL = re.compile(r"couldn.t find|could not find|not in the sources|no information", re.IGNORECASE)
 
 
 async def run_case(agent, case):

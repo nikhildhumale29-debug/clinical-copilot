@@ -13,7 +13,13 @@ import re
 import sys
 from typing import Annotated, Literal, TypedDict
 
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import (
+    AIMessage,
+    BaseMessage,
+    HumanMessage,
+    SystemMessage,
+    ToolMessage,
+)
 from langchain_core.tools import tool
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langgraph.graph import END, START, StateGraph
@@ -89,7 +95,7 @@ OFF_TOPIC_REPLY = (
 )
 EMERGENCY_WORDS = re.compile(
     r"(overdos|not breathing|can'?t breathe|unconscious|collapsed|crushing chest pain|swallowed (a |the )?(whole )?bottle)",
-    re.I,
+    re.IGNORECASE,
 )
 
 
